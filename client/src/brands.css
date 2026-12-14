@@ -236,3 +236,16 @@ html[data-brand="a"] .a-copy h1{font-size:clamp(34px,4.8vw,56px);line-height:1.0
   .a-figures>div:nth-child(-n+2){border-top:0}
   .a-figures>div:nth-child(even){border-left:1px solid #ffffff26}
 }
+
+/* ---------- Centred section headings (client request) ---------- */
+.a-sec>h2,.a-lanes h2,.b-sec>h2,.b-band h2,.b-voices h2{text-align:center}
+.b-lede{margin-left:auto;margin-right:auto;text-align:center}
+.page-head-in{display:block;text-align:center}
+.page-head-in p{margin-left:auto;margin-right:auto}
+.tr-hero .wrap{text-align:center}.tr-hero .wrap p{margin-left:auto;margin-right:auto}
+.a-talk{flex-direction:column;text-align:center}.a-talk p{margin-left:auto;margin-right:auto}
+.b-signal-in{flex-direction:column;text-align:center}.b-signal h2{max-width:none}
+.b-split-head,.b-docs>div:first-child{text-align:center}
+.b-split-head p{margin-left:auto;margin-right:auto}
+@media(min-width:761px){.b-split,.b-docs{grid-template-columns:1fr}.b-split-head,.b-docs>div:first-child{max-width:640px;margin:0 auto 8px}}
+.a-lane{text-align:left}
