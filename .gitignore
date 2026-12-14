@@ -1,0 +1,6 @@
+node_modules/
+client/dist/
+.env
+*.log
+# Screenshots dropped in the project root (e.g. Git Bash/mintty captures). Only matches the root, not client/public.
+/*.png

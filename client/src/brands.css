@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Two brands on one codebase. html[data-brand="a"|"b"] is set in main.jsx.
+   No animations on either site: the client asked for a still, calm UI.
+   ========================================================================== */
+*,*::before,*::after{animation:none!important;transition:none!important}
+html{font-synthesis:none}
+
+/* ---------- Brand A: Bluecrest Shipping (navy, teal, amber; container) ---------- */
+html[data-brand="a"]{--fh:'Archivo Black','DM Sans',system-ui,sans-serif;--fb:'DM Sans',system-ui,sans-serif}
+html[data-brand="a"] h1,html[data-brand="a"] h2{font-family:var(--fh);font-weight:400;letter-spacing:-.01em}
+html[data-brand="a"] h3,html[data-brand="a"] .brand-word small{font-family:var(--fb);font-weight:700}
+
+/* ---------- Brand B: Corran Freight (hull red, sea grey, signal yellow; hull) ---------- */
+html[data-brand="b"]{
+  --fh:'Bitter',Georgia,serif;--fb:'Fira Sans',system-ui,sans-serif;
+  --red:#9E3B2C;--red-d:#7E2C20;--ink:#14232E;--ink-2:#243845;--mute:#56656E;--line:#D3DBDF;--soft:#EDF1F3;--bg:#F2F5F6;
+  --orange:#E8B323;--orange-d:#C9960F;--cream:#F6F8F9;--peach:#E3E9EC;
+  --grad:linear-gradient(120deg,#9E3B2C,#7E2C20);--grad-text:linear-gradient(100deg,#9E3B2C,#7E2C20);
+}
+html[data-brand="b"] h1,html[data-brand="b"] h2,html[data-brand="b"] h3{font-family:var(--fh);font-weight:700;letter-spacing:-.01em}
+html[data-brand="b"] .brand-word b{font-family:var(--fh);font-weight:800}
+html[data-brand="b"] .brand-word small{font-family:var(--fb);letter-spacing:.02em;font-size:12px;color:var(--red)}
+html[data-brand="b"] .site-footer{background:#14232E}
+html[data-brand="b"] .page-head{background:#E3E9EC;border-bottom:8px solid var(--red);box-shadow:inset 0 -14px 0 #E8B323}
+html[data-brand="b"] .tr-hero{background:#14232E}
+html[data-brand="b"] .tr-hero .eyebrow{display:none}
+html[data-brand="b"] .tr-band{background:var(--red)}
+
+/* Brand word under the logo: sentence case, not tracked capitals */
+.brand-word small{letter-spacing:0;font-size:13px;text-transform:none}
+
+/* ---------- Shared: tighter vertical rhythm ---------- */
+.a-sec,.b-sec{padding-top:48px}
+.a-last,.b-last{padding-bottom:64px}
+
+/* ==========================================================================
+   Brand A homepage
+   ========================================================================== */
+.a-hero{background:#0B2545;color:#fff;padding:52px 0 60px}
+.a-hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.a-copy h1{color:#fff;font-size:clamp(36px,5.2vw,62px);line-height:1.02;margin:0 0 16px;max-width:14ch}
+.a-copy p{color:#C9D8E8;font-size:18px;max-width:46ch;margin:0}
+.a-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.a-ghost{background:transparent;color:#fff;border-color:#ffffff80}
+.a-ghost:hover{background:#fff;color:#0B2545}
+.a-ghost-dark{background:transparent;color:#0B2545;border-color:#0B2545}
+
+/* the container: corrugated steel, a stencilled code, and a door panel holding the form */
+.box{position:relative;border-radius:6px;padding:56px 26px 26px;background:#13A89E;overflow:hidden;box-shadow:inset 0 0 0 6px #0E7C74}
+.box-ribs{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff1c 0 10px,transparent 10px 22px,#00000014 22px 26px,transparent 26px 32px)}
+.box-code{position:absolute;left:24px;top:16px;font:400 22px/1 'Archivo Black',sans-serif;letter-spacing:.08em;color:#ffffffd9}
+.box::after{content:'';position:absolute;right:22px;top:14px;width:46px;height:26px;border:3px solid #ffffffb3;border-radius:3px;background:linear-gradient(#ffffffb3,#ffffffb3) center/2px 100% no-repeat}
+.box-panel{position:relative;background:#fff;color:var(--ink);border-radius:4px;padding:20px}
+.box-panel h2{font-size:22px;margin:0 0 10px;color:var(--ink)}
+.box-panel label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.box-row{display:flex;gap:8px}.box-row input{flex:1;min-width:0;font-weight:700;letter-spacing:.04em}
+.box-panel p{margin:10px 0 0;font-size:14px;color:var(--mute)}
+
+.a-sec h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}
+.a-services{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.a-services article{background:#fff;border:2px solid var(--line);border-left:8px solid #13A89E;border-radius:6px;padding:18px 20px}
+.a-services article:nth-child(even){border-left-color:#F4A261}
+.a-services h3{font-size:20px;margin:0 0 6px}
+.a-services p{margin:0 0 10px;color:var(--mute);font-size:16px}
+.a-services a{font-weight:700;color:var(--red)}
+
+.a-lanes{margin-top:56px;background:#0B2545;color:#fff;padding:44px 0}
+.a-lanes h2{color:#fff;font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}
+.a-lane{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:12px 0;border-bottom:2px dashed #ffffff26}
+.a-lane b{font:400 clamp(20px,3vw,30px)/1.1 'Archivo Black',sans-serif}
+.a-line{height:10px;background:repeating-linear-gradient(90deg,#13A89E 0 26px,transparent 26px 32px);border-radius:2px}
+.a-ports{margin-top:18px;color:#C9D8E8}.a-ports p{margin:4px 0}.a-ports b{color:#fff}
+.a-dim{color:#C9D8E8;margin:0}.a-dim a{color:#7FE0D6}
+.a-talk{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;background:#FFF4E8;border:2px solid #F4A261;border-radius:8px;padding:24px 26px}
+.a-talk h2{margin:0 0 6px}.a-talk p{margin:0;color:var(--ink-2);max-width:52ch}.a-talk .a-actions{margin-top:0}
+@media(max-width:860px){.a-hero-in{grid-template-columns:1fr;gap:28px}.a-services{grid-template-columns:1fr}}
+@media(max-width:520px){.box{padding:50px 14px 14px}.box-code{font-size:17px;left:16px}.a-lane{grid-template-columns:1fr;gap:6px}.a-line{height:8px}}
+
+/* ==========================================================================
+   Brand B homepage
+   ========================================================================== */
+.b-hero{background:#E3E9EC}
+.b-sky{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;padding-top:56px;padding-bottom:40px}
+.b-sky h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02;margin:0;color:#14232E}
+.b-sky-side p{margin:0;font-size:18px;color:#243845;max-width:44ch}
+.b-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.b-plain{background:transparent;color:#14232E;border-color:#14232E}
+
+/* the hull: red below the waterline, a white load line, draft numbers on the bow */
+.b-hull{position:relative;background:#9E3B2C;padding:30px 0 40px;border-top:14px solid #14232E}
+.b-hull::before{content:'';position:absolute;left:0;right:0;top:22px;height:5px;background:#fff}
+.b-marks{position:absolute;right:max(16px,calc((100vw - 1180px)/2));top:-4px;bottom:8px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.b-marks span{font:700 15px/1 'Bitter',serif;color:#ffffffd9;padding-right:22px;position:relative}
+.b-marks span::after{content:'';position:absolute;right:0;top:50%;width:14px;height:3px;background:#ffffffd9}
+.b-track{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;max-width:760px;background:#fff;border-radius:4px;padding:10px 10px 10px 18px;margin-top:20px;box-shadow:0 0 0 4px #E8B323}
+.b-track label{font:700 18px var(--fh);color:#14232E;white-space:nowrap}
+.b-track input{border:0;background:#F2F5F6;font-weight:600}
+@media(max-width:760px){.b-sky{grid-template-columns:1fr;gap:16px}.b-track{grid-template-columns:1fr;padding:14px}.b-marks{display:none}}
+
+.b-split{display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
+.b-split-head h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px}
+.b-split-head p{color:var(--mute);margin:0;max-width:34ch}
+.b-list>div{padding:14px 0;border-top:3px solid #D3DBDF}
+.b-list>div:first-child{border-top-color:#9E3B2C}
+.b-list h3{font-size:22px;margin:0 0 4px}.b-list p{margin:0;color:var(--ink-2)}
+@media(max-width:760px){.b-split{grid-template-columns:1fr;gap:12px}}
+
+.b-band{margin-top:52px;background:#fff;border-top:2px solid #D3DBDF;border-bottom:2px solid #D3DBDF;padding-bottom:48px}
+.b-band h2,.b-sec>h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 18px}
+.b-table-wrap{overflow-x:auto}
+.b-steps{width:100%;border-collapse:collapse;font-size:16px;min-width:620px}
+.b-steps th,.b-steps td{text-align:left;padding:12px 14px;border-bottom:2px solid #E3E9EC;vertical-align:top}
+.b-steps thead th{font:700 15px var(--fb);color:var(--mute);border-bottom:3px solid #14232E}
+.b-steps tbody th{font:700 18px var(--fh);color:#14232E;white-space:nowrap}
+.b-steps tbody th span{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:#9E3B2C;color:#fff;font:700 14px var(--fb)}
+.b-steps td:last-child{color:#7E2C20;font-weight:600}
+
+.b-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.b-regions>div{background:#fff;border-radius:4px;border-top:6px solid #14232E;padding:14px 18px}
+.b-regions h3{font-size:22px;margin:0 0 6px}
+.b-regions ul{margin:0;padding-left:18px;color:var(--ink-2)}
+.b-lanes{margin:14px 0 0;color:var(--mute)}
+
+.b-signal{margin-top:56px;background:#E8B323}
+.b-signal-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+.b-signal h2{margin:0;font-size:clamp(24px,3vw,32px);color:#14232E;max-width:22ch}
+.b-signal .b-actions{margin-top:0}
+.b-dark{background:#14232E;border-color:#14232E;color:#fff}
+.b-dark-ghost{background:transparent;border-color:#14232E;color:#14232E}
+
+/* ---------- fixes after review ---------- */
+.a-sec .journey{grid-template-columns:repeat(5,1fr)}
+.a-sec .journey::before{right:calc(20% - 36px)}
+@media(max-width:820px){.a-sec .journey{grid-template-columns:1fr}}
+.site-footer h3{text-transform:none;letter-spacing:0;font-size:15px}
+html[data-brand="b"] .site-footer .foot-brand p,html[data-brand="b"] .site-footer .foot-addr{color:#B9C6CD}
+html[data-brand="b"] .b-hull{padding-bottom:52px}
+@media(max-width:640px){
+  .b-steps{min-width:0}.b-steps thead{display:none}
+  .b-steps tr{display:block;padding:12px 0;border-bottom:2px solid #E3E9EC}
+  .b-steps th,.b-steps td{display:block;border:0;padding:2px 0}
+  .b-steps td:last-child::before{content:'Tracking shows: ';color:var(--mute);font-weight:400}
+}
+.tr-hero{background:#0B2545}
+
+/* ==========================================================================
+   Contact form (public) and Messages inbox (staff)
+   ========================================================================== */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:start}
+.contact-side{background:var(--soft);border-radius:8px;padding:20px 22px}
+.contact-side h2{font-size:18px;margin:0 0 4px}.contact-side p{margin:0 0 14px;color:var(--ink-2)}.contact-side p:last-child{margin:0}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:20px}}
+.enq{background:#fff;border:2px solid var(--line);border-radius:8px;padding:22px}
+.enq-two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.enq-two{grid-template-columns:1fr}}
+.enq-kind{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.enq-kind legend{font-weight:700;margin-bottom:8px;padding:0}
+.enq-kind label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:15px}
+.enq-kind label.on{border-color:var(--red);background:var(--soft);color:var(--ink)}
+.enq-kind input{accent-color:var(--red);margin:0}
+.enq-kind label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.enq textarea{resize:vertical}
+.enq-sent h2{margin:0 0 6px}.enq-sent p{margin:0 0 14px}
+
+.seg{display:inline-flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px;margin:8px 0 16px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:600 14px var(--fb);color:var(--mute);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+.msgs{display:grid;gap:8px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:10px}
+.msg.unread{border-left:5px solid var(--red)}
+.msg-head{display:grid;grid-template-columns:minmax(120px,200px) 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 16px;font:inherit;color:inherit;cursor:pointer}
+.msg.unread .msg-head b{font-weight:800}
+.msg-kind{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-when{color:var(--mute);font-size:14px;white-space:nowrap}
+.msg-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.msg-text{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:12px 14px;margin:14px 0}
+@media(max-width:640px){.msg-head{grid-template-columns:1fr;gap:2px}}
+.enq-kind input{width:16px;height:16px;min-height:0;padding:0;flex:none;box-shadow:none}
+.enq-kind label{white-space:nowrap}
+@media(max-width:560px){.enq-kind label{white-space:normal}}
+
+/* ==========================================================================
+   Plain boxes: no shadows, glows or coloured edges behind cards and panels.
+   The client found them "AI-looking". Focus rings on inputs stay.
+   ========================================================================== */
+*:not(input):not(select):not(textarea){box-shadow:none!important}
+.a-services article,.a-services article:nth-child(even){border:1px solid var(--line);border-left-width:1px;border-left-color:var(--line)}
+.b-regions>div{border:1px solid var(--line)}
+.b-list>div:first-child{border-top-color:#D3DBDF}
+.tr-status{border-top:1px solid var(--line)}
+.stat::before,.stat::after{display:none!important}
+.stat{border:1px solid var(--line)!important}
+.a-talk{background:#fff;border:1px solid var(--line)}
+.contact-side{background:#fff;border:1px solid var(--line)}
+.enq,.tr-card,.card,.panel{border-width:1px}
+.box{box-shadow:none}
+.b-track{outline:0}
+.enq-kind label.on{background:#fff}
+.tr-eta{background:#fff;border:1px solid var(--line)}
+.tr-band,html[data-brand="b"] .tr-band{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.tr-details th{background:#fff}
+.tr-id svg{background:none}
+.b-steps tbody th{background:none}
+.msg-text{background:#fff;border:1px solid var(--line)}
+.site-header .nav a.active,.site-header .nav a[aria-current="page"]{background:none!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.tr-pill{background:#fff!important;border:1.5px solid currentColor}
+html[data-brand="b"] .tr-status.tone-go{--tone:#7E2C20}

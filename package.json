@@ -1,0 +1,18 @@
+{
+  "name": "bluecrest-logistics",
+  "private": true,
+  "scripts": {
+    "install:all": "npm i --prefix server && npm i --prefix client",
+    "install:ci": "npm ci --prefix server --omit=dev --omit=optional && npm ci --prefix client --include=dev",
+    "db:up": "docker compose up -d db",
+    "migrate": "npm run migrate --prefix server",
+    "dev": "npm run dev --prefix server & npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "build:railway": "npm run install:ci && npm run build",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
