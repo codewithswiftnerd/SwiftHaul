@@ -25,7 +25,7 @@ export default function HomeB() {
             <p>We ship by sea and air, clear customs at the other end and deliver to the door. You can check where your cargo is at any point.</p>
             <div className="b-actions">
               <Link className="btn lg" to="/book">Book a shipment</Link>
-              <Link className="btn lg b-plain" to="/calculator">See rates</Link>
+              <Link className="btn lg b-plain" to="/calculator">Get a quote</Link>
             </div>
           </div>
         </div>

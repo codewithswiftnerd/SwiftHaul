@@ -4,9 +4,9 @@ import { useSettings } from './useSettings.js';
 import CookieNotice from './CookieNotice.jsx';
 import { BRAND } from '../brand.js';
 
-const LINKS = [['/', 'Home', true], ['/services', 'Services'], ['/calculator', 'Rates'], ['/track', 'Track shipment'], ['/about', 'About'], ['/faq', 'FAQ'], ['/contact', 'Contact']];
+const LINKS = [['/', 'Home', true], ['/services', 'Services'], ['/calculator', 'Get a quote'], ['/track', 'Track shipment'], ['/about', 'About'], ['/faq', 'FAQ'], ['/contact', 'Contact']];
 const FOOT = [
-  ['Ship with us', [['/book', 'Book a shipment'], ['/calculator', 'Rates'], ['/track', 'Track shipment'], ['/services', 'Services']]],
+  ['Ship with us', [['/book', 'Book a shipment'], ['/calculator', 'Get a quote'], ['/track', 'Track shipment'], ['/services', 'Services']]],
   ['Company', [['/about', 'About'], ['/contact', 'Contact'], ['/faq', 'FAQ']]],
   ['Legal', [['/privacy', 'Privacy policy'], ['/terms', 'Terms and conditions']]],
 ];
@@ -64,7 +64,7 @@ export default function SiteLayout() {
           ))}
           <div><h3>Get in touch</h3>
             <ul>
-              <li><Link to="/contact?about=quote">Ask for a quote</Link></li>
+              <li><Link to="/contact?about=quote">Custom quote</Link></li>
               <li><Link to="/contact?about=shipment">Help with a shipment</Link></li>
               {b?.address && <li className="foot-addr">{b.address}</li>}
             </ul>

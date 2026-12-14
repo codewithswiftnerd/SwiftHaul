@@ -51,7 +51,7 @@ export default function RoutePicker({ value, onChange, onQuote, errors = {} }) {
 
   if (loadErr) return <Alert>{loadErr}</Alert>;
   if (!opts) return <Loading label="Loading routes…" />;
-  if (!opts.routes.length) return <Alert kind="ok">Online booking isn’t open yet because no rates have been set. Contact us for a quote.</Alert>;
+  if (!opts.routes.length) return <Alert kind="ok">Online booking isn’t open yet because no prices have been set. Contact us for a quote.</Alert>;
   return (
     <div className="route-picker">
       <Field label="From" error={errors.pickupLocationId}>
@@ -64,9 +64,9 @@ export default function RoutePicker({ value, onChange, onQuote, errors = {} }) {
         <select value={value.parcelCategoryId} onChange={set('parcelCategoryId')} disabled={!d} required><option value="">Choose cargo type…</option>{cats.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
       </Field>
       <div className="quote" aria-live="polite">
-        {quoting ? <span className="muted">Getting the rate…</span>
+        {quoting ? <span className="muted">Getting your quote…</span>
           : quote ? <><small>{quote.kindLabel}, {quote.category.name}</small><b>{naira(quote.priceKobo)}</b></>
-            : quoteErr ? <span className="err">{quoteErr}</span> : <span className="muted">Choose all three to see the rate.</span>}
+            : quoteErr ? <span className="err">{quoteErr}</span> : <span className="muted">Choose all three to see your quote.</span>}
       </div>
     </div>
   );

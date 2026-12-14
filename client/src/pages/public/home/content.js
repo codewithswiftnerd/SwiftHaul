@@ -7,7 +7,7 @@ export const SERVICES = [
 ];
 
 export const STEPS = [
-  ['Book and pay', 'Choose the route and cargo type, see the rate, and pay online.', 'Booking received'],
+  ['Book and pay', 'Choose the route and cargo type, get the price, and pay online.', 'Booking received'],
   ['We collect it', 'We pick the cargo up, or you drop it at our warehouse.', 'Picked up'],
   ['It ships', 'It leaves on the next sailing or flight, and each stop is logged.', 'In transit'],
   ['Customs and arrival', 'We clear it at the destination and get it ready for delivery.', 'Arrived at destination'],

@@ -4,6 +4,7 @@ import { useSettings } from '../../../components/useSettings.js';
 import { useCoverage } from '../../../components/useCoverage.js';
 import { BRAND } from '../../../brand.js';
 import { SERVICES, STEPS } from './content.js';
+import CountUp from '../../../components/CountUp.jsx';
 
 /** Bluecrest: the tracking box is drawn as the side of a shipping container. */
 export default function HomeA() {
@@ -23,7 +24,7 @@ export default function HomeA() {
             <p>Sea and air freight, customs clearance and delivery to the door. Every shipment gets a tracking number, and every stop is logged against it.</p>
             <div className="a-actions">
               <Link className="btn lg" to="/book">Book a shipment</Link>
-              <Link className="btn lg a-ghost" to="/calculator">See rates</Link>
+              <Link className="btn lg a-ghost" to="/calculator">Get a quote</Link>
             </div>
           </div>
 
@@ -41,13 +42,22 @@ export default function HomeA() {
             </div>
           </form>
         </div>
+        {s?.figures?.length > 0 && (
+          <div className="wrap">
+            <dl className={`a-figures n${s.figures.length}`}>
+              {s.figures.map((f, i) => (
+                <div key={i}><dt><CountUp to={f.value} />{f.suffix}</dt><dd>{f.label}</dd></div>
+              ))}
+            </dl>
+          </div>
+        )}
       </section>
 
       <section className="wrap a-sec" aria-labelledby="a-what">
         <h2 id="a-what">What we move</h2>
         <div className="a-services">
           {SERVICES.map(([t, d]) => (
-            <article key={t}><h3>{t}</h3><p>{d}</p><Link to="/contact?about=quote">Ask for a rate</Link></article>
+            <article key={t}><h3>{t}</h3><p>{d}</p><Link to="/contact?about=quote">Get a quote</Link></article>
           ))}
         </div>
       </section>
@@ -79,6 +89,21 @@ export default function HomeA() {
         </div>
       </section>
 
+      {s?.reviews?.length > 0 && (
+        <section className="wrap a-sec" aria-labelledby="a-said">
+          <h2 id="a-said">What our customers say</h2>
+          <div className="a-reviews">
+            {s.reviews.slice(0, 6).map((r, i) => (
+              <figure key={i} className="a-review">
+                <div className="a-stars" role="img" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}<span>{'★'.repeat(5 - r.rating)}</span></div>
+                <blockquote>{r.text}</blockquote>
+                <figcaption><b>{r.name}</b>{r.source ? `, via ${r.source}` : ''}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="wrap a-sec a-last" aria-labelledby="a-talk">
         <div className="a-talk">
           <div>
@@ -86,7 +111,7 @@ export default function HomeA() {
             <p>Vehicles, machinery, a full house move. Tell us what it is and where it’s going, and we’ll quote it.</p>
           </div>
           <div className="a-actions">
-            <Link className="btn" to="/contact?about=quote">Ask for a quote</Link>
+            <Link className="btn" to="/contact?about=quote">Get a custom quote</Link>
           </div>
         </div>
       </section>

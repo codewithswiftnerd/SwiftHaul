@@ -1,0 +1,19 @@
+# Netlify hosts the website only. The API (Express + Postgres) runs on Railway or Render.
+# In Netlify: Base directory = client. Set VITE_BRAND, VITE_BRAND_NAME and VITE_STAFF_PATH under Site configuration > Environment variables.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Send /api/* to the backend through Netlify, so the browser sees one website and staff sign-in cookies keep working.
+# Replace the address with your backend's real address (one backend per website).
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND.up.railway.app/api/:splat"
+  status = 200
+  force = true
+
+# Every other address is a page of the React app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

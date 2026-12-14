@@ -24,7 +24,7 @@ export default function Settings() {
     catch (x) { setErr(x instanceof ApiError && x.details?.[0] ? `${x.details[0].field}: ${x.details[0].message}` : x.message); } finally { setBusy(false); }
   };
   if (!all) return err ? <Alert>{err}</Alert> : <Loading />;
-  const TABS = [['business', 'Business details'], ['services', 'Services'], ['delivery', 'Delivery'], ['images', 'Images'], ['reviews', 'Customer reviews'], ['notifications', 'Notifications']];
+  const TABS = [['business', 'Business details'], ['services', 'Services'], ['delivery', 'Delivery'], ['images', 'Images'], ['figures', 'Homepage numbers'], ['reviews', 'Customer reviews'], ['notifications', 'Notifications']];
   return (
     <>
       <h1>Settings</h1>
@@ -57,6 +57,19 @@ export default function Settings() {
           <label className="perm"><input type="checkbox" checked={all.showcase.showCounters} onChange={(e) => edit('showcase', (c) => ({ ...c, showCounters: e.target.checked }))} /><span>Show the counters on the homepage</span></label>
           <Field label="Starting number: deliveries handled" hint="Added to the number of orders marked Delivered."><input type="number" min="0" step="1" inputMode="numeric" value={all.showcase.deliveriesBase} onChange={(e) => edit('showcase', (c) => ({ ...c, deliveriesBase: Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} /></Field>
           <Field label="Starting number: team members and riders" hint="Added to the number of active staff and rider accounts."><input type="number" min="0" step="1" inputMode="numeric" value={all.showcase.staffBase} onChange={(e) => edit('showcase', (c) => ({ ...c, staffBase: Math.max(0, Math.floor(Number(e.target.value) || 0)) }))} /></Field>
+        </>}
+        {tab === 'figures' && <>
+          <p className="muted">Up to four numbers shown under the homepage headline, counting up when the page opens. Use figures you can stand behind, for example shipments delivered or countries you ship to. The strip is hidden when there are none.</p>
+          {(all.figures ?? []).map((f, i) => (
+            <div key={i} className="panel">
+              <div className="two">
+                <Field label="Number"><input type="number" min="0" step="1" inputMode="numeric" value={f.value} onChange={(e) => edit('figures', (a) => { a[i].value = Math.max(0, Math.round(Number(e.target.value) || 0)); return a; })} /></Field>
+                <Field label="After the number (optional)" hint="For example + or %"><input value={f.suffix} maxLength={4} onChange={(e) => edit('figures', (a) => { a[i].suffix = e.target.value; return a; })} /></Field>
+              </div>
+              <Field label="What it counts" hint="For example: Shipments delivered"><input value={f.label} maxLength={40} onChange={(e) => edit('figures', (a) => { a[i].label = e.target.value; return a; })} /></Field>
+              <button type="button" className="btn ghost sm" onClick={() => edit('figures', (a) => a.filter((_, j) => j !== i))}>Remove number</button>
+            </div>))}
+          {(all.figures ?? []).length < 4 && <button type="button" className="btn ghost sm" onClick={() => edit('figures', (a) => [...(a ?? []), { value: 0, suffix: '+', label: '' }])}>Add a number</button>}
         </>}
         {tab === 'reviews' && all.reviews && <>
           <p className="muted">Shown on the homepage. Only add real reviews from real customers, with their permission (for example from WhatsApp or Instagram). Up to 12. The section is hidden when there are none.</p>

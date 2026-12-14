@@ -104,7 +104,7 @@ export default function Book() {
               {(f.recipientName || f.recipientPhone) && <><dt>Recipient</dt><dd>{[f.recipientName, f.recipientPhone].filter(Boolean).join(' · ')}</dd></>}
               {f.instructions && <><dt>Instructions</dt><dd>{f.instructions}</dd></>}
             </dl>
-            <p className="total"><span>Shipping rate</span><b>{naira(quote.priceKobo)}</b></p>
+            <p className="total"><span>Price</span><b>{naira(quote.priceKobo)}</b></p>
             <p className="muted" style={{ fontSize: 14 }}>The final price is confirmed by our server when you submit. Booking means you accept our <Link to="/terms">terms</Link>.</p>
             <div className="actions"><button className="btn ghost" onClick={() => go('details')} disabled={busy}>Edit details</button><button className="btn" onClick={submit} disabled={busy}>{busy ? 'Sending…' : 'Confirm booking'}</button></div>
           </div>

@@ -10,11 +10,11 @@ const env = import.meta.env || {};
 const BRANDS = {
   a: {
     key: 'a',
-    name: 'Bluecrest Shipping',
-    short: 'Bluecrest',
+    name: 'SwiftHaul',
+    short: 'SwiftHaul',
     kind: 'Shipping',
     logo: '/images/logo.png',
-    containerCode: 'BCSU 482917 3',
+    containerCode: 'SWIU 482917 3',
     tagline: 'Shipping you can follow from the port to the door.',
     footer: 'Sea freight, air freight, customs clearance and door delivery, with every step logged.',
   },
@@ -31,8 +31,11 @@ const BRANDS = {
 };
 
 const picked = BRANDS[String(env.VITE_BRAND || 'a').toLowerCase()] || BRANDS.a;
+const short = env.VITE_BRAND_SHORT || picked.short;
 export const BRAND = {
   ...picked,
   name: env.VITE_BRAND_NAME || picked.name,
-  short: env.VITE_BRAND_SHORT || picked.short,
+  short,
+  // Container owner codes are three letters plus U; take them from the real name when it is set.
+  containerCode: env.VITE_BRAND_SHORT ? `${short.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase()}U 482917 3` : picked.containerCode,
 };

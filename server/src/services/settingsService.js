@@ -24,6 +24,10 @@ export const SETTING_SCHEMAS = {
     staffBase: z.number().int().min(0).max(1_000_000),
     deliveriesBase: z.number().int().min(0).max(100_000_000),
   }),
+  figures: z.array(z.object({
+    value: z.number().int().min(0, 'Use 0 or more').max(1_000_000_000),
+    suffix: str(4), label: str(40).min(1, 'Enter what the number counts'),
+  })).max(4),
   reviews: z.array(z.object({
     name: str(60).min(1, 'Enter the customer name'), text: str(500).min(1, 'Enter the review'),
     rating: z.number().int().min(1).max(5), source: str(60),
@@ -33,7 +37,7 @@ export const SETTING_SCHEMAS = {
     events: z.record(z.string(), z.boolean()),
   }),
 };
-const PUBLIC_KEYS = ['business', 'services', 'delivery', 'showcase', 'reviews', 'images'];
+const PUBLIC_KEYS = ['business', 'services', 'delivery', 'showcase', 'reviews', 'images', 'figures'];
 
 export async function getAll(keys, db = pool) {
   const { rows } = await db.query('SELECT key, value FROM system_settings WHERE key = ANY($1)', [keys]);
@@ -59,7 +63,7 @@ export async function getPublicSettings() {
   }
   return {
     business: s.business, services: s.services, delivery: { coverageNote: s.delivery?.coverageNote ?? '' },
-    stats, reviews: s.reviews ?? [], images: s.images ?? { hero: '', cta: '', pages: {} },
+    stats, figures: s.figures ?? [], reviews: s.reviews ?? [], images: s.images ?? { hero: '', cta: '', pages: {} },
   };
 }
 

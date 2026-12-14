@@ -205,3 +205,34 @@ html[data-brand="b"] .b-hull{padding-bottom:52px}
 .site-header .nav a.active,.site-header .nav a[aria-current="page"]{background:none!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .tr-pill{background:#fff!important;border:1.5px solid currentColor}
 html[data-brand="b"] .tr-status.tone-go{--tone:#7E2C20}
+
+/* customer reviews on the SwiftHaul homepage: real quotes entered under Settings, Customer reviews */
+.a-reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.a-review{margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.a-stars{color:#F4A261;font-size:18px;letter-spacing:2px}.a-stars span{color:var(--line)}
+.a-review blockquote{margin:0;font-size:17px;line-height:1.55;color:var(--ink)}
+.a-review figcaption{color:var(--mute);font-size:15px}.a-review figcaption b{color:var(--ink)}
+
+/* ==========================================================================
+   SwiftHaul: Poppins for everything, and the counting numbers under the hero
+   ========================================================================== */
+html[data-brand="a"]{--fh:'Poppins',system-ui,sans-serif;--fb:'Poppins',system-ui,sans-serif}
+html[data-brand="a"] body,html[data-brand="a"] input,html[data-brand="a"] select,html[data-brand="a"] textarea,html[data-brand="a"] button{font-family:'Poppins',system-ui,sans-serif}
+html[data-brand="a"] h1,html[data-brand="a"] h2{font-family:'Poppins',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+html[data-brand="a"] h3{font-family:'Poppins',system-ui,sans-serif;font-weight:600}
+html[data-brand="a"] .box-code,html[data-brand="a"] .a-lane b{font-family:'Poppins',system-ui,sans-serif;font-weight:700}
+html[data-brand="a"] .a-copy h1{font-size:clamp(34px,4.8vw,56px);line-height:1.08}
+
+.a-hero{padding-bottom:40px}
+.a-figures{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid #ffffff26;border-radius:6px}
+.a-figures.n1{grid-template-columns:1fr}.a-figures.n2{grid-template-columns:repeat(2,1fr)}.a-figures.n3{grid-template-columns:repeat(3,1fr)}
+.a-figures>div{padding:18px 22px;border-left:1px solid #ffffff26}
+.a-figures>div:first-child{border-left:0}
+.a-figures dt{font:700 clamp(28px,3.4vw,40px)/1.1 'Poppins',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.a-figures dd{margin:4px 0 0;color:#C9D8E8;font-size:15px}
+@media(max-width:760px){
+  .a-figures,.a-figures.n3,.a-figures.n4{grid-template-columns:repeat(2,1fr)}
+  .a-figures>div{border-left:0;border-top:1px solid #ffffff26}
+  .a-figures>div:nth-child(-n+2){border-top:0}
+  .a-figures>div:nth-child(even){border-left:1px solid #ffffff26}
+}
