@@ -15,7 +15,7 @@ export default function CountUp({ to, duration = 1600 }) {
       const start = performance.now();
       const tick = (t) => {
         const p = Math.min(1, (t - start) / duration);
-        setN(Math.round(to * (1 - (1 - p) ** 3)));
+        setN(to * (1 - (1 - p) ** 3));
         if (p < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
@@ -23,5 +23,6 @@ export default function CountUp({ to, duration = 1600 }) {
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to, duration]);
-  return <span ref={ref}>{n.toLocaleString('en-US')}</span>;
+  const dp = Number.isInteger(to) ? 0 : 1;
+  return <span ref={ref}>{n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}</span>;
 }

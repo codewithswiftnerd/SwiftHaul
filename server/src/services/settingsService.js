@@ -25,7 +25,7 @@ export const SETTING_SCHEMAS = {
     deliveriesBase: z.number().int().min(0).max(100_000_000),
   }),
   figures: z.array(z.object({
-    value: z.number().int().min(0, 'Use 0 or more').max(1_000_000_000),
+    value: z.number().min(0, 'Use 0 or more').max(1_000_000_000).refine((v) => Math.round(v * 10) === v * 10, 'Use at most one decimal place, e.g. 10.2'),
     suffix: str(4), label: str(40).min(1, 'Enter what the number counts'),
   })).max(4),
   reviews: z.array(z.object({

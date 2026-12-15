@@ -5,6 +5,7 @@ import { useCoverage } from '../../../components/useCoverage.js';
 import { BRAND } from '../../../brand.js';
 import { SERVICES, STEPS } from './content.js';
 import CountUp from '../../../components/CountUp.jsx';
+import { mediaUrl } from '../../../api.js';
 
 /** Bluecrest: the tracking box is drawn as the side of a shipping container. */
 export default function HomeA() {
@@ -17,7 +18,9 @@ export default function HomeA() {
 
   return (
     <>
-      <section className="a-hero" aria-labelledby="a-title">
+      {/* Background: the photo uploaded under Settings, Images, or the built-in trucks photo. */}
+      <section className="a-hero has-photo" aria-labelledby="a-title"
+        style={{ '--hero-photo': `url("${s?.images?.hero ? mediaUrl(s.images.hero) : '/images/hero-trucks.jpg'}")` }}>
         <div className="wrap a-hero-in">
           <div className="a-copy">
             <h1 id="a-title">{b?.tagline || BRAND.tagline}</h1>

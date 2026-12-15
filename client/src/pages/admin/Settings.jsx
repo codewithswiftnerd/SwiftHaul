@@ -48,6 +48,7 @@ export default function Settings() {
         </>}
         {tab === 'images' && all.images && <>
           <p className="muted">Replace the website’s pictures with your own photos. Upload, check the preview, then press <b>Save changes</b>. “Use default” brings back the original picture. Photos are resized automatically; use JPEG, PNG or WebP. Service pictures are under the Services tab.</p>
+          <ImagePicker label="Homepage background photo" hint="Shown behind the headline and tracking box, darkened so the text stays readable. Leave on default to use the built-in trucks photo." ratio="16 / 9" value={all.images.hero || ''} fallback={NONE} onChange={(url) => edit('images', (m) => ({ ...m, hero: url }))} />
           {PAGE_IMAGES.map(([k, l]) => (
             <ImagePicker key={k} label={`${l} header`} ratio="16 / 10" value={all.images.pages?.[k] || ''} fallback={NONE} onChange={(url) => edit('images', (m) => ({ ...m, pages: { ...m.pages, [k]: url } }))} />
           ))}
@@ -63,8 +64,8 @@ export default function Settings() {
           {(all.figures ?? []).map((f, i) => (
             <div key={i} className="panel">
               <div className="two">
-                <Field label="Number"><input type="number" min="0" step="1" inputMode="numeric" value={f.value} onChange={(e) => edit('figures', (a) => { a[i].value = Math.max(0, Math.round(Number(e.target.value) || 0)); return a; })} /></Field>
-                <Field label="After the number (optional)" hint="For example + or %"><input value={f.suffix} maxLength={4} onChange={(e) => edit('figures', (a) => { a[i].suffix = e.target.value; return a; })} /></Field>
+                <Field label="Number" hint="One decimal place is fine, e.g. 10.2"><input type="number" min="0" step="0.1" inputMode="decimal" value={f.value} onChange={(e) => edit('figures', (a) => { a[i].value = Math.max(0, Math.round((Number(e.target.value) || 0) * 10) / 10); return a; })} /></Field>
+                <Field label="After the number (optional)" hint="For example +, %, M+ or K+"><input value={f.suffix} maxLength={4} onChange={(e) => edit('figures', (a) => { a[i].suffix = e.target.value; return a; })} /></Field>
               </div>
               <Field label="What it counts" hint="For example: Shipments delivered"><input value={f.label} maxLength={40} onChange={(e) => edit('figures', (a) => { a[i].label = e.target.value; return a; })} /></Field>
               <button type="button" className="btn ghost sm" onClick={() => edit('figures', (a) => a.filter((_, j) => j !== i))}>Remove number</button>

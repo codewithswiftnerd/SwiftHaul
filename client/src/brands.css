@@ -249,3 +249,20 @@ html[data-brand="a"] .a-copy h1{font-size:clamp(34px,4.8vw,56px);line-height:1.0
 .b-split-head p{margin-left:auto;margin-right:auto}
 @media(min-width:761px){.b-split,.b-docs{grid-template-columns:1fr}.b-split-head,.b-docs>div:first-child{max-width:640px;margin:0 auto 8px}}
 .a-lane{text-align:left}
+
+/* ---------- SwiftHaul hero background photo (Settings, Images) ---------- */
+.a-hero.has-photo{background:linear-gradient(rgba(11,37,69,.88),rgba(11,37,69,.92)),var(--hero-photo) center/cover no-repeat #0B2545}
+
+/* ---------- SwiftHaul font: Source Sans 3 (client found Poppins too playful) ---------- */
+html[data-brand="a"]{--fh:'Source Sans 3',system-ui,sans-serif;--fb:'Source Sans 3',system-ui,sans-serif}
+html[data-brand="a"] body,html[data-brand="a"] input,html[data-brand="a"] select,html[data-brand="a"] textarea,html[data-brand="a"] button,
+html[data-brand="a"] h1,html[data-brand="a"] h2,html[data-brand="a"] h3,html[data-brand="a"] .box-code,html[data-brand="a"] .a-lane b,html[data-brand="a"] .a-figures dt{font-family:'Source Sans 3',system-ui,sans-serif}
+html[data-brand="a"] body{font-size:17px}
+html[data-brand="a"] h1,html[data-brand="a"] h2{font-weight:700;letter-spacing:-.01em}
+html[data-brand="a"] h3{font-weight:700}
+html[data-brand="a"] .a-copy h1{font-size:clamp(36px,5vw,60px);line-height:1.05}
+html[data-brand="a"] .a-figures dt{font-weight:700}
+html[data-brand="a"] .btn{font-weight:600;letter-spacing:.01em}
+html[data-brand="a"] .box-code{letter-spacing:.12em}
+html[data-brand="a"] .btn,html[data-brand="a"] .seg,html[data-brand="a"] .seg button,html[data-brand="a"] .enq-kind label{border-radius:6px}
+.a-hero.has-photo{background:linear-gradient(rgba(11,37,69,.86),rgba(11,37,69,.9)),var(--hero-photo) 60% 45%/cover no-repeat #0B2545}
